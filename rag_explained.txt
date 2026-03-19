@@ -1,0 +1,71 @@
+Retrieval Augmented Generation (RAG): A Complete Guide
+
+What is RAG?
+Retrieval Augmented Generation (RAG) is an AI technique that combines information retrieval with text generation. Instead of relying only on an LLM's pre-trained knowledge, RAG first retrieves relevant documents from a knowledge base and then uses them as context to generate accurate, grounded answers.
+
+Why RAG is Important
+Large Language Models (LLMs) like GPT-4 or Gemini are powerful, but they have limitations:
+- Knowledge cutoff: They do not know about recent events after their training date.
+- Hallucination: They can confidently generate incorrect information.
+- No private data access: They cannot access your company's documents or personal files.
+RAG solves all three problems by grounding answers in real, retrieved documents.
+
+How RAG Works: Step-by-Step
+
+Step 1 - Document Ingestion (Done once):
+- Collect your documents (PDFs, text files, web pages, etc.)
+- Split them into smaller chunks (e.g., 300 words each)
+- Convert each chunk to a vector using an embedding model
+- Store all vectors + original text in a vector database like Endee
+
+Step 2 - Query Time (Done every time a user asks a question):
+- User asks a question
+- Convert the question to a vector using the same embedding model
+- Search the vector database for the most similar chunks
+- Retrieve the top-K most relevant chunks (e.g., top 3 or 5)
+
+Step 3 - Answer Generation:
+- Build a prompt that includes the retrieved chunks as context
+- Send the prompt to an LLM (e.g., Gemini, GPT-4, Claude)
+- The LLM generates an answer based ONLY on the provided context
+- Return the answer to the user
+
+RAG Architecture Components
+1. Document Loader: Reads and preprocesses documents
+2. Text Splitter / Chunker: Divides documents into manageable pieces
+3. Embedding Model: Converts text into vectors (e.g., sentence-transformers, OpenAI embeddings)
+4. Vector Database: Stores and retrieves vectors (e.g., Endee, Pinecone, Qdrant)
+5. LLM: Generates the final answer (e.g., Gemini, GPT-4, Claude)
+
+Chunking Strategies
+- Fixed size chunking: Split by a fixed number of words or characters
+- Sentence-level chunking: Split at sentence boundaries
+- Semantic chunking: Split based on topic changes
+- Overlapping chunks: Each chunk overlaps slightly with the previous to avoid losing context at boundaries
+
+Embedding Models
+Popular free embedding models:
+- all-MiniLM-L6-v2: Small, fast, 384-dimensional vectors (recommended for beginners)
+- all-mpnet-base-v2: More accurate, 768-dimensional vectors
+- text-embedding-ada-002: OpenAI's embedding model (paid, very accurate)
+
+Evaluation of RAG Systems
+Good RAG systems are evaluated on:
+- Faithfulness: Does the answer match the retrieved context?
+- Answer relevancy: Does the answer actually address the question?
+- Context recall: Were the right chunks retrieved?
+- Hallucination rate: How often does the model add false information?
+
+Advanced RAG Techniques
+- HyDE (Hypothetical Document Embeddings): Generate a hypothetical answer and use it for retrieval
+- Re-ranking: Use a cross-encoder to re-rank retrieved results
+- Query expansion: Rewrite the user query to improve retrieval
+- Hybrid search: Combine vector search with keyword (BM25) search for better recall
+- Self-RAG: The LLM decides whether to retrieve at all, and reflects on the retrieved content
+
+Real World Applications of RAG
+- Customer support chatbots that answer from company documentation
+- Legal research assistants that search through case law
+- Medical Q&A systems grounded in clinical literature
+- Internal knowledge bases for enterprises
+- Educational assistants that answer from textbook content

@@ -1,0 +1,41 @@
+Vector Databases: The Backbone of Modern AI
+
+What is a Vector Database?
+A vector database is a specialized database that stores and searches data as high-dimensional vectors (lists of numbers). Unlike traditional databases that match exact values, vector databases find items that are semantically similar using mathematical distance calculations.
+
+What is a Vector (Embedding)?
+When we convert text, images, or audio into a list of numbers, we call that list an embedding or vector. For example, the sentence "The cat sat on the mat" might become a vector like [0.12, -0.45, 0.78, ...] with 384 or more numbers. Similar sentences produce similar vectors.
+
+How Vector Search Works
+1. You convert your query (text or image) into a vector using an embedding model.
+2. The vector database searches for stored vectors that are mathematically close to your query vector.
+3. It returns the most similar results, ranked by similarity score.
+4. Common similarity measures include Cosine Similarity, Euclidean Distance, and Dot Product.
+
+Why Vector Databases Matter for AI
+Traditional databases cannot find "similar" items — they can only find exact matches. Vector databases enable semantic search, meaning you can find results based on meaning, not just keywords. This is essential for RAG systems, recommendation engines, and chatbots.
+
+Endee Vector Database
+Endee is an open-source, high-performance vector database built for AI workloads. It was open-sourced in January 2026. Key features include:
+- High recall and low latency searches
+- Efficient memory usage compared to alternatives
+- Support for dense and sparse vectors (hybrid search)
+- Payload filtering for metadata-based filtering
+- Python, TypeScript, Java, and Go SDKs
+- Docker deployment support
+- REST API access
+- Web dashboard for management
+
+Endee vs Other Vector Databases
+Popular alternatives include Pinecone, Qdrant, Milvus, Weaviate, and ChromaDB. Endee differentiates itself with lower infrastructure cost, better memory efficiency, and high performance on modest hardware. It is designed to handle up to 1 billion vectors on a single node.
+
+HNSW Indexing
+Most vector databases, including Endee, use Hierarchical Navigable Small World (HNSW) graph indexing for approximate nearest neighbor (ANN) search. HNSW enables very fast search even across millions of vectors.
+
+Common Use Cases
+- RAG pipelines: Retrieve relevant documents before passing context to an LLM
+- Semantic search: Find documents by meaning, not keywords
+- Recommendation systems: Suggest similar products or content
+- Image similarity: Find visually similar images
+- Anomaly detection: Find unusual patterns in data
+- AI agents: Give agents long-term memory through vector retrieval
